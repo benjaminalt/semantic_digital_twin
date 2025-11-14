@@ -42,7 +42,6 @@ from ..semantic_annotations.semantic_annotations import (
     Wall,
     DoubleDoor,
     Room,
-    Floor,
 )
 from ..world import World
 from ..world_description.connections import (
@@ -976,7 +975,7 @@ class DoubleDoorFactory(DoorLikeFactory[DoubleDoor], HasDoorLikeFactories):
             )
 
         semantic_double_door_annotation = DoubleDoor(
-            body=double_door_body, left_door=left_door, right_door=right_door
+            body=double_door_body, doors=[left_door, right_door]
         )
         world.add_semantic_annotation(semantic_double_door_annotation)
         return world
@@ -1178,7 +1177,7 @@ class RoomFactory(SemanticAnnotationFactory[Room]):
 
         region = Region.from_3d_points(
             points_3d=self.floor_polytope,
-            name=PrefixedName(self.name.name + "_region", self.name.prefix),
+            name=PrefixedName(self.name.name + "_surface_region", self.name.prefix),
             reference_frame=room_body,
         )
         connection = FixedConnection(
@@ -1187,14 +1186,10 @@ class RoomFactory(SemanticAnnotationFactory[Room]):
             parent_T_connection_expression=TransformationMatrix(),
         )
         world.add_connection(connection)
+        room_semantic_annotation = Room(name=self.name)
+        room_semantic_annotation.surface_region = region
 
-        floor = Floor(
-            name=PrefixedName(self.name.name + "_floor", self.name.prefix),
-            region=region,
-        )
-        world.add_semantic_annotation(floor)
-        semantic_room_annotation = Room(name=self.name, floor=floor)
-        world.add_semantic_annotation(semantic_room_annotation)
+        world.add_semantic_annotation(room_semantic_annotation)
 
         return world
 
