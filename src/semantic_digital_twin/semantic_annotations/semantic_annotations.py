@@ -113,6 +113,11 @@ class SupportingSurface(SemanticAnnotation):
 
 ############################### furniture
 @dataclass(eq=False)
+class Milk(SemanticAnnotation):
+    body: Body
+
+
+@dataclass(eq=False)
 class Container(SemanticAnnotation):
     body: Body
 

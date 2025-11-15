@@ -5,6 +5,7 @@ import re
 import time
 from typing import List
 
+from semantic_digital_twin.adapters import fbx
 import tqdm
 from krrood.ormatic.dao import to_dao
 from krrood.ormatic.utils import drop_database
@@ -133,7 +134,7 @@ def parse_procthor_files_and_save_to_database(
         semantic_digital_twin_database_uri is not None
     ), "Please set the SEMANTIC_DIGITAL_TWIN_DATABASE_URI environment variable."
 
-    procthor_root = os.path.join(os.path.expanduser("~"), "ai2thor")
+    procthor_root = os.path.join(os.path.expanduser("~"), "devel", "iai", "src", "ai2thor")
     # procthor_root = os.path.join(os.path.expanduser("~"), "work", "ai2thor")
 
     files = []
@@ -157,8 +158,16 @@ def parse_procthor_files_and_save_to_database(
         for f in files
         if not any([e in f for e in excluded_words]) and fbx_file_pattern.fullmatch(f)
     ]
+    
+    # Only the first 10
+    fbx_files = fbx_files[:10]
+
     # Create database engine and session
+<<<<<<< Updated upstream
     engine = create_engine(f"{semantic_digital_twin_database_uri}")
+=======
+    engine = create_engine(semantic_digital_twin_database_uri)
+>>>>>>> Stashed changes
     session = Session(engine)
 
     if drop_existing_database:

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import importlib
 import os
+from typing import Optional
 import weakref
 from copy import deepcopy
 from dataclasses import dataclass
@@ -171,14 +172,17 @@ def hsrb_installed() -> bool:
         return False
 
 
-def get_semantic_digital_twin_directory_root(file_path: str) -> str:
+def get_semantic_digital_twin_directory_root(file_path: Optional[str] = None) -> str:
     """
     Get the root directory of the semantic digital twin given a file path that lays in it.
 
     :param file_path: Path to the file
     :return: Root directory of the semantic digital twin
     """
-    if not os.path.exists(file_path):
+    if file_path is None:
+        file_path = os.path.abspath(os.path.dirname(__file__))
+    
+    elif not os.path.exists(file_path):
         raise ValueError(f"File {file_path} does not exist")
 
     current_dir = os.path.abspath(file_path)
